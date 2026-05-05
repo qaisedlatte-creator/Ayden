@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMAL — Screenplay</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm: #e8dfc8;
+    --ink: #1a1208;
+    --muted: #6b5e45;
+    --accent: #c4783a;
+    --light-rule: #d4c9b0;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background-color: var(–cream);
+color: var(–ink);
+font-family: ‘Courier Prime’, monospace;
+min-height: 100vh;
+padding: 0;
+}
+
+/* Cover Page */
+.cover {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 60px 40px;
+position: relative;
+background: var(–cream);
+border-bottom: 2px solid var(–light-rule);
+}
+
+.cover::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background:
+radial-gradient(ellipse at 20% 80%, rgba(196,120,58,0.08) 0%, transparent 60%),
+radial-gradient(ellipse at 80% 20%, rgba(196,120,58,0.05) 0%, transparent 50%);
+pointer-events: none;
+}
+
+.cover-top {
+font-family: ‘Courier Prime’, monospace;
+font-size: 11px;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 80px;
+}
+
+.cover-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(72px, 15vw, 140px);
+font-weight: 400;
+font-style: italic;
+color: var(–ink);
+line-height: 0.9;
+letter-spacing: -2px;
+margin-bottom: 24px;
+}
+
+.cover-subtitle {
+font-family: ‘Courier Prime’, monospace;
+font-size: 13px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–accent);
+margin-bottom: 60px;
+}
+
+.cover-rule {
+width: 60px;
+height: 1px;
+background: var(–accent);
+margin: 0 auto 40px;
+}
+
+.cover-meta {
+font-family: ‘Courier Prime’, monospace;
+font-size: 13px;
+color: var(–muted);
+line-height: 2.2;
+}
+
+.cover-bottom {
+position: absolute;
+bottom: 40px;
+font-family: ‘Courier Prime’, monospace;
+font-size: 11px;
+color: var(–light-rule);
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+/* Script Body */
+.script-body {
+max-width: 780px;
+margin: 0 auto;
+padding: 80px 60px;
+}
+
+/* Act headers */
+.act-header {
+text-align: center;
+margin: 70px 0 50px;
+position: relative;
+}
+
+.act-header::before,
+.act-header::after {
+content: ‘——————’;
+color: var(–light-rule);
+display: block;
+font-size: 12px;
+letter-spacing: 4px;
+margin: 8px 0;
+}
+
+.act-label {
+font-family: ‘Courier Prime’, monospace;
+font-size: 11px;
+letter-spacing: 5px;
+text-transform: uppercase;
+color: var(–accent);
+margin-bottom: 6px;
+}
+
+.act-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+font-style: italic;
+color: var(–ink);
+}
+
+.act-duration {
+font-size: 11px;
+color: var(–muted);
+margin-top: 6px;
+letter-spacing: 2px;
+}
+
+/* Scene heading */
+.scene-heading {
+font-family: ‘Courier Prime’, monospace;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: var(–ink);
+margin: 48px 0 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(–light-rule);
+}
+
+/* Action / description */
+.action {
+font-family: ‘Courier Prime’, monospace;
+font-size: 14px;
+line-height: 1.9;
+color: var(–ink);
+margin-bottom: 20px;
+}
+
+.action em {
+font-style: italic;
+color: var(–muted);
+}
+
+/* Character name */
+.character {
+font-family: ‘Courier Prime’, monospace;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin: 28px 0 4px;
+margin-left: 38%;
+color: var(–ink);
+}
+
+/* Parenthetical */
+.paren {
+font-family: ‘Courier Prime’, monospace;
+font-size: 13px;
+font-style: italic;
+color: var(–muted);
+margin-left: 30%;
+margin-bottom: 4px;
+}
+
+/* Dialogue */
+.dialogue {
+font-family: ‘Courier Prime’, monospace;
+font-size: 14px;
+line-height: 1.8;
+margin: 0 18% 16px 26%;
+color: var(–ink);
+}
+
+/* Director note */
+.director-note {
+background: rgba(196,120,58,0.06);
+border-left: 3px solid var(–accent);
+padding: 14px 18px;
+margin: 24px 0;
+font-size: 13px;
+font-style: italic;
+color: var(–muted);
+line-height: 1.7;
+}
+
+/* Transition */
+.transition {
+text-align: right;
+font-family: ‘Courier Prime’, monospace;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 1px;
+text-transform: uppercase;
+color: var(–muted);
+margin: 32px 0;
+}
+
+/* Cast list */
+.cast-section {
+background: var(–warm);
+border: 1px solid var(–light-rule);
+padding: 40px;
+margin: 60px 0;
+}
+
+.cast-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 18px;
+font-style: italic;
+margin-bottom: 24px;
+color: var(–ink);
+}
+
+.cast-item {
+display: flex;
+gap: 20px;
+margin-bottom: 12px;
+font-size: 13px;
+line-height: 1.6;
+border-bottom: 1px dotted var(–light-rule);
+padding-bottom: 12px;
+}
+
+.cast-name {
+font-weight: 700;
+letter-spacing: 1px;
+text-transform: uppercase;
+min-width: 100px;
+color: var(–accent);
+}
+
+.cast-desc {
+color: var(–muted);
+}
+
+/* End card */
+.end-card {
+text-align: center;
+padding: 80px 40px;
+border-top: 1px solid var(–light-rule);
+margin-top: 60px;
+}
+
+.fade-out-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 32px;
+font-style: italic;
+color: var(–ink);
+margin-bottom: 16px;
+}
+
+.end-note {
+font-size: 11px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+/* Print styles */
+@media print {
+body { background: white; }
+.cover { page-break-after: always; }
+}
+
+@media (max-width: 600px) {
+.script-body { padding: 40px 24px; }
+.character { margin-left: 30%; }
+.dialogue { margin: 0 4% 16px 18%; }
+.paren { margin-left: 20%; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- COVER PAGE -->
+
+<div class="cover">
+  <div class="cover-top">A Short Film</div>
+  <div class="cover-title">Amal</div>
+  <div class="cover-subtitle">His silence speaks everything</div>
+  <div class="cover-rule"></div>
+  <div class="cover-meta">
+    Kerala, India · Summer 2017<br>
+    Running Time: 5–10 Minutes<br>
+    Genre: Drama / Feel Good
+  </div>
+  <div class="cover-bottom">Original Screenplay</div>
+</div>
+
+<!-- SCRIPT BODY -->
+
+<div class="script-body">
+
+  <!-- CAST -->
+
+  <div class="cast-section">
+    <div class="cast-title">Dramatis Personae</div>
+    <div class="cast-item">
+      <span class="cast-name">Amal</span>
+      <span class="cast-desc">5 years old. The youngest. Selective mutism — speaks only at home, only when safe. Watches everything with ancient, quiet eyes.</span>
+    </div>
+    <div class="cast-item">
+      <span class="cast-name">Noor</span>
+      <span class="cast-desc">Amal's elder sister. She is his translator to the world — not of words, but of meaning. Fiercely gentle.</span>
+    </div>
+    <div class="cast-item">
+      <span class="cast-name">Mohammed</span>
+      <span class="cast-desc">Cousin. Loud, confident, the de facto leader of the cousins. Not unkind — just hasn't learned to be quiet yet.</span>
+    </div>
+    <div class="cast-item">
+      <span class="cast-name">Ahmed</span>
+      <span class="cast-desc">Cousin. Quieter than Mohammed. Observant. The one who will eventually reach Amal.</span>
+    </div>
+    <div class="cast-item">
+      <span class="cast-name">Yasmin</span>
+      <span class="cast-desc">Cousin. Warm-hearted, emotional, the one whose bracelet starts everything.</span>
+    </div>
+    <div class="cast-item">
+      <span class="cast-name">Zara</span>
+      <span class="cast-desc">Cousin. The youngest of the cousins. Closest in age to Amal. Instinctively accepts him.</span>
+    </div>
+  </div>
+
+  <!-- ACT ONE -->
+
+  <div class="act-header">
+    <div class="act-label">Act One</div>
+    <div class="act-title">The World Is Too Loud</div>
+    <div class="act-duration">~ 2 minutes</div>
+  </div>
+
+  <div class="scene-heading">INT. FAMILY HOME — MAIN ROOM — DAY</div>
+
+  <div class="action">
+    Summer holidays. Kerala heat thick and golden through the windows. The house smells of cardamom and rain-wet earth.<br><br>
+    The cousins have just arrived. Bags dropped everywhere. Grandmother pulling cheeks. Aunts talking all at once. The noise of a full house.<br><br>
+    AMAL stands in the doorway between the main room and the corridor. He is still. Not scared — just processing. A small boy holding the world carefully in his eyes.
+  </div>
+
+  <div class="action">
+    MOHAMMED bursts past him chasing AHMED. YASMIN and ZARA spin through the room in a dance of reunion.
+  </div>
+
+  <div class="character">Mohammed</div>
+  <div class="paren">(breathless, to Ahmed)</div>
+  <div class="dialogue">Last one to the backyard is a coconut!</div>
+
+  <div class="action">
+    NOOR appears beside Amal. She doesn't look at him — she stands next to him, shoulder to shoulder. Just present. They watch the chaos together.
+  </div>
+
+  <div class="character">Noor</div>
+  <div class="paren">(softly, just to him)</div>
+  <div class="dialogue">Ready?</div>
+
+  <div class="action">
+    Amal doesn't answer. He takes one small step into the room. That's enough for Noor. She smiles.
+  </div>
+
+  <div class="scene-heading">EXT. BACKYARD / GARDEN AREA — CONTINUOUS</div>
+
+  <div class="action">
+    The cousins play a loud, made-up game involving a rubber ball and rules that change every minute. AMAL sits on a low stone wall nearby, watching. He is not excluded — no one told him to sit there. He chose it.<br><br>
+    ZARA runs past, slows, looks at him.
+  </div>
+
+  <div class="character">Zara</div>
+  <div class="dialogue">Amal, come!</div>
+
+  <div class="action">
+    Amal smiles. Doesn't move. Zara hesitates, then runs back to the game. Not hurt — she's used to this.<br><br>
+    MOHAMMED and AHMED notice.
+  </div>
+
+  <div class="character">Mohammed</div>
+  <div class="paren">(low, to Ahmed)</div>
+  <div class="dialogue">Why doesn't he ever talk?</div>
+
+  <div class="character">Ahmed</div>
+  <div class="paren">(shrug)</div>
+  <div class="dialogue">He just doesn't.</div>
+
+  <div class="character">Mohammed</div>
+  <div class="dialogue">Even to us?</div>
+
+  <div class="action">
+    NOOR is nearby. She hears. Her jaw tightens slightly — she's heard this question before. She looks at Amal. He hasn't heard them. He's watching a dragonfly hover over a puddle. Completely absorbed.
+  </div>
+
+  <div class="director-note">
+    Director's note: Hold on Amal's face here. Let the audience fall into what he's seeing. The dragonfly. The light on the water. We are learning how he experiences the world — in detail, in silence, in wonder.
+  </div>
+
+  <div class="transition">CUT TO:</div>
+
+  <!-- ACT TWO -->
+
+  <div class="act-header">
+    <div class="act-label">Act Two</div>
+    <div class="act-title">The Moment</div>
+    <div class="act-duration">~ 5 minutes</div>
+  </div>
+
+  <div class="scene-heading">EXT. BACKWATERS EDGE — AFTERNOON</div>
+
+  <div class="action">
+    The children have wandered to the edge of the backwaters. The water is still and green and very old-looking. Coconut palms lean over it. A canoe tied to a post.<br><br>
+    YASMIN is leaning over the bank, looking at her reflection. On her wrist — a thin gold bracelet, a gift from her mother.
+  </div>
+
+  <div class="character">Yasmin</div>
+  <div class="dialogue">Look, you can see the clouds in the water—</div>
+
+  <div class="action">
+    The bracelet slips. A tiny splash. Gone.<br><br>
+    Silence. Yasmin stares at the water. Her face crumples.
+  </div>
+
+  <div class="character">Yasmin</div>
+  <div class="paren">(voice breaking)</div>
+  <div class="dialogue">Amma's bracelet—</div>
+
+  <div class="character">Mohammed</div>
+  <div class="paren">(looking into the water)</div>
+  <div class="dialogue">Where did it go? I can't see it—</div>
+
+  <div class="character">Ahmed</div>
+  <div class="dialogue">It's too muddy. We'll never find it.</div>
+
+  <div class="character">Zara</div>
+  <div class="dialogue">Should we tell the adults?</div>
+
+  <div class="action">
+    Everyone is looking at the spot where it fell. Except AMAL.<br><br>
+    He is looking <em>downstream</em>. His eyes tracking something invisible — the current. The way water moves. He's been watching this water for an hour. He knows it.
+  </div>
+
+  <div class="action">
+    Quietly, without a word, AMAL slides off the bank. He walks — not to where the bracelet fell, but <em>away</em> from it. Ten metres downstream. He kneels at a different spot. Reaches into the shallow edge of the water, fingers feeling through mud and grass.<br><br>
+    He pulls out the bracelet.<br><br>
+    Holds it up.
+  </div>
+
+  <div class="action">
+    Everyone stares.<br><br>
+    YASMIN lets out a sound that is half-laugh, half-sob. She scrambles over and takes it from his hand.
+  </div>
+
+  <div class="character">Yasmin</div>
+  <div class="paren">(through tears, laughing)</div>
+  <div class="dialogue">Amal — how? How did you know?</div>
+
+  <div class="action">
+    Amal just looks at her. A small, private smile. He doesn't explain. He doesn't need to.<br><br>
+    ZARA looks at him with new eyes. AHMED looks at him with new eyes.<br><br>
+    Even MOHAMMED is quiet.
+  </div>
+
+  <div class="director-note">
+    Director's note: This is the turn. Everything before this was the world misreading Amal. Everything after is the world correcting itself. Play the silence after he holds up the bracelet for as long as you dare.
+  </div>
+
+  <div class="scene-heading">EXT. GARDEN / VARIOUS LOCATIONS — LATE AFTERNOON</div>
+
+  <div class="action">
+    A montage of small moments. No dialogue. Only sound design and music.<br><br>
+    — AMAL stops walking. Looks up. The cousins follow his gaze. A kingfisher on a wire. Brilliant blue. Gone in a second. They would have missed it.<br><br>
+    — AMAL touches the bark of an old mango tree. ZARA comes close. Runs her own fingers across it. She feels something she doesn't have words for.<br><br>
+    — AMAL notices a crack in the compound wall. He tilts his head. AHMED crouches beside him. The crack is shaped like a fish. Ahmed grins.<br><br>
+    — AMAL holds a large rain-soaked banana leaf over YASMIN's head like an umbrella when a brief shower passes. She laughs. He doesn't. But his eyes are warm.
+  </div>
+
+  <div class="action">
+    One by one, the cousins have stopped trying to pull Amal into their world. They have started following him into his.
+  </div>
+
+  <div class="transition">DISSOLVE TO:</div>
+
+  <!-- ACT THREE -->
+
+  <div class="act-header">
+    <div class="act-label">Act Three</div>
+    <div class="act-title">He Speaks</div>
+    <div class="act-duration">~ 2 minutes</div>
+  </div>
+
+  <div class="scene-heading">EXT. VERANDA — NIGHT</div>
+
+  <div class="action">
+    Late. The adults are inside. The six children are sprawled on the veranda in various states of sleepiness. Mats. A thin blanket shared between Zara and Yasmin. The sound of crickets. Frogs from the backwater. A ceiling fan turning slowly.<br><br>
+    Moonlight on water visible through the trees.<br><br>
+    Nobody speaks for a long time. It is a comfortable silence — the kind children only share when they trust each other.
+  </div>
+
+  <div class="action">
+    AHMED is lying on his back, looking up at the sky. He speaks without looking at anyone. Like he's asking the ceiling.
+  </div>
+
+  <div class="character">Ahmed</div>
+  <div class="paren">(very quietly)</div>
+  <div class="dialogue">Amal. What's your favourite thing?</div>
+
+  <div class="action">
+    The question lands softly. No pressure behind it. No one turns to look at Amal. No one holds their breath in a way that would make him feel watched.<br><br>
+    A long pause. Crickets.<br><br>
+    NOOR, eyes half-closed, waits. She has waited many times before. She knows to wait.<br><br>
+    And then — very softly. Barely above the sound of the crickets.
+  </div>
+
+  <div class="character">Amal</div>
+  <div class="paren">(a whisper)</div>
+  <div class="dialogue">This.</div>
+
+  <div class="action">
+    Just that one word.<br><br>
+    Nobody makes a big thing of it. No one gasps or cheers. AHMED smiles at the ceiling. ZARA pulls the blanket a little tighter. NOOR opens her eyes, looks at her brother, and her whole face is quiet love.<br><br>
+    MOHAMMED, who has been half-asleep, murmurs:
+  </div>
+
+  <div class="character">Mohammed</div>
+  <div class="paren">(eyes closed)</div>
+  <div class="dialogue">Me too.</div>
+
+  <div class="action">
+    Silence again. But different now. Fuller.<br><br>
+    AMAL looks out at the moonlight on the water. He breathes slowly. He is here. He is seen. He is enough.
+  </div>
+
+  <div class="transition">SLOW FADE TO BLACK.</div>
+
+  <div class="scene-heading">— END CARD —</div>
+
+  <div class="action">
+    White text on black, slow fade in:<br><br>
+    <em>"Selective mutism is an anxiety disorder where a person can speak in some situations but not others. It is not a choice. It is not stubbornness. It is not shyness."</em><br><br>
+    Then, simply:<br><br>
+    <em>"For every child waiting to be heard in their own way."</em>
+  </div>
+
+  <div class="transition">FADE OUT.</div>
+
+</div>
+
+<!-- END -->
+
+<div class="end-card">
+  <div class="fade-out-text">— Amal —</div>
+  <div class="end-note">Kerala · Summer 2017 · Original Screenplay</div>
+</div>
+
+</body>
+</html>
